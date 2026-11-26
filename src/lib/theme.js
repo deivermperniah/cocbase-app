@@ -56,6 +56,7 @@ export const INPUT = {
     backgroundColor: COLORS.surfaceAlt,
     color: COLORS.text,
     fontSize: FONT_SIZE.body,
+    fontFamily: FONT,
 };
 
 export const REFRESH_CONTROL_THEME = {
