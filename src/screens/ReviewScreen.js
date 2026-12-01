@@ -4,18 +4,18 @@ import { View, Text, StyleSheet, TouchableOpacity, FlatList, ActivityIndicator, 
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { supabase } from '../lib/supabase';
-import { REVIEW_COLUMNS, reviewBase } from '../lib/admin';
-import { showMessage } from '../lib/dialogs';
-import { getBaseTypeIcon } from '../lib/constants';
-import { formatRelativeDate } from '../lib/format';
-import DetailHeader from '../components/DetailHeader';
-import ImageZoomModal from '../components/ImageZoomModal';
-import InfoBadge from '../components/InfoBadge';
-import StateMessage from '../components/StateMessage';
-import BaseListSkeleton from '../components/BaseListSkeleton';
-import { COLORS, FONT, REFRESH_CONTROL_THEME, FONT_SIZE, RADIUS, BUTTON, INPUT } from '../lib/theme';
-import { CARD_MIN_WIDTH, useGrid } from '../lib/layout';
+import { supabase } from '@/lib/supabase';
+import { REVIEW_COLUMNS, reviewBase } from '@/lib/admin';
+import { showMessage } from '@/lib/dialogs';
+import { getBaseTypeIcon } from '@/lib/constants';
+import { formatRelativeDate } from '@/lib/format';
+import DetailHeader from '@/components/DetailHeader';
+import ImageZoomModal from '@/components/ui/ImageZoomModal';
+import InfoBadge from '@/components/ui/InfoBadge';
+import StateMessage from '@/components/ui/StateMessage';
+import BaseListSkeleton from '@/components/BaseListSkeleton';
+import { COLORS, FONT, REFRESH_CONTROL_THEME, FONT_SIZE, RADIUS, BUTTON, INPUT } from '@/constants/theme';
+import { CARD_MIN_WIDTH, useGrid } from '@/lib/layout';
 
 function PendingCard({ base, busy, onApprove, onReject, onPressImage }) {
     const authorName = base.profiles?.full_name || 'Sin nombre';

@@ -3,10 +3,10 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-nati
 import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
-import { TOWN_HALL_LEVELS } from '../lib/constants';
-import ScreenHeader from '../components/ScreenHeader';
-import { COLORS, FONT, FONT_SIZE, RADIUS } from '../lib/theme';
-import { useGrid } from '../lib/layout';
+import { TOWN_HALL_LEVELS } from '@/lib/constants';
+import ScreenHeader from '@/components/ScreenHeader';
+import { COLORS, FONT, FONT_SIZE, RADIUS } from '@/constants/theme';
+import { useGrid } from '@/lib/layout';
 
 const townHallImages = {
     3: require('../../assets/images/townhalls/th3.webp'),

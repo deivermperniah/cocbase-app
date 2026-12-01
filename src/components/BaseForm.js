@@ -3,17 +3,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, ActivityIndicator } from 'react-native';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
-import { BASE_TYPES, TOWN_HALL_LEVELS } from '../lib/constants';
-import { showMessage } from '../lib/dialogs';
+import { BASE_TYPES, TOWN_HALL_LEVELS } from '@/lib/constants';
+import { showMessage } from '@/lib/dialogs';
 import {
     ALLOWED_IMAGE_TYPES,
     MAX_IMAGE_BYTES,
     SubmissionError,
     getBaseLinkId,
     submitBase,
-} from '../lib/baseSubmission';
-import { COLORS, FONT, FONT_SIZE, RADIUS, BUTTON, INPUT } from '../lib/theme';
-import { COLUMN_MIN_WIDTH, useGrid } from '../lib/layout';
+} from '@/lib/baseSubmission';
+import { COLORS, FONT, FONT_SIZE, RADIUS, BUTTON, INPUT } from '@/constants/theme';
+import { COLUMN_MIN_WIDTH, useGrid } from '@/lib/layout';
 
 const LINK_FREE_LEVEL = 3;
 

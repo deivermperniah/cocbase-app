@@ -2,18 +2,18 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator, KeyboardAvoidingView, RefreshControl, Platform, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { supabase } from '../lib/supabase';
-import { getBaseTypeIcon } from '../lib/constants';
-import { formatRelativeDate } from '../lib/format';
-import { confirmAction, showMessage } from '../lib/dialogs';
-import { SUBMISSION_COLUMNS, deleteRejectedSubmission } from '../lib/baseSubmission';
-import { useAuth } from '../context/AuthContext';
-import ScreenHeader from '../components/ScreenHeader';
-import SignInPrompt from '../components/SignInPrompt';
-import BaseForm from '../components/BaseForm';
-import InfoBadge from '../components/InfoBadge';
-import { COLORS, FONT, REFRESH_CONTROL_THEME, FONT_SIZE, RADIUS } from '../lib/theme';
-import { COLUMN_MIN_WIDTH, useGrid } from '../lib/layout';
+import { supabase } from '@/lib/supabase';
+import { getBaseTypeIcon } from '@/lib/constants';
+import { formatRelativeDate } from '@/lib/format';
+import { confirmAction, showMessage } from '@/lib/dialogs';
+import { SUBMISSION_COLUMNS, deleteRejectedSubmission } from '@/lib/baseSubmission';
+import { useAuth } from '@/features/auth/AuthContext';
+import ScreenHeader from '@/components/ScreenHeader';
+import SignInPrompt from '@/components/SignInPrompt';
+import BaseForm from '@/components/BaseForm';
+import InfoBadge from '@/components/ui/InfoBadge';
+import { COLORS, FONT, REFRESH_CONTROL_THEME, FONT_SIZE, RADIUS } from '@/constants/theme';
+import { COLUMN_MIN_WIDTH, useGrid } from '@/lib/layout';
 
 const STATUS_GROUPS = [
     { status: 'pending', title: 'En revisión', icon: 'time-outline', color: COLORS.textMuted },

@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import { COLORS, FONT, FONT_SIZE } from '../lib/theme';
+import { COLORS, FONT, FONT_SIZE } from '@/constants/theme';
 
 export default function ScreenHeader({ title, subtitle }) {
     return (

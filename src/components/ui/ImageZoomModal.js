@@ -5,7 +5,7 @@ import { Image } from 'expo-image';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Zoomable } from '@likashefqet/react-native-image-zoom';
-import { COLORS } from '../lib/theme';
+import { COLORS } from '@/constants/theme';
 
 export default function ImageZoomModal({ uri, onClose }) {
     const insets = useSafeAreaInsets();

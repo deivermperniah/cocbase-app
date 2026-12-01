@@ -25,15 +25,18 @@
 
 - `App.js`: punto de entrada; define navegadores (tabs y stack) y providers.
 - `src/screens/`: una pantalla por archivo (Bases, BaseList, Favorites, Contribute, Settings, Auth, Panel, NewBase, Review, Images).
-- `src/components/`: componentes reutilizables (BaseCard, BaseForm, BaseActionsSheet, DialogProvider, StateMessage, ScreenHeader…).
-- `src/context/`: providers de estado global (`AuthContext`, `FavoritesContext`).
-- `src/lib/`: lógica y utilidades (`supabase.js`, `theme.js`, `constants.js`, `admin.js`, `baseSubmission.js`, `format.js`, `layout.js`, `dialogs.js`).
+- Alias `@/*` → `src/*` (`jsconfig.json`).
+- `src/components/ui/`: primitivos (`StateMessage`, `InfoBadge`, `ImageZoomModal`).
+- `src/components/`: componentes reutilizables (BaseCard, BaseForm, BaseActionsSheet, BaseListSkeleton, DialogProvider, ScreenHeader, DetailHeader, ListSection, SignInPrompt, usePulseStyle).
+- `src/features/auth/AuthContext.js` y `src/features/favorites/FavoritesContext.js`: providers de estado global.
+- `src/lib/`: lógica y utilidades (`supabase.js`, `constants.js`, `admin.js`, `baseSubmission.js`, `format.js`, `layout.js`, `dialogs.js`).
+- `src/constants/theme.js`: colores, tipografías y medidas.
 - `assets/`: fuentes, iconos e imágenes.
 
 ## Convenciones
 
-- Las consultas a Supabase van solo en `src/lib/` y `src/context/`, nunca directamente en las pantallas si ya existe una función.
-- Los colores y tipografías salen de `src/lib/theme.js` (`COLORS`, `FONT`); no usar valores sueltos.
+- Las consultas a Supabase van solo en `src/lib/` y `src/features/`, nunca directamente en las pantallas si ya existe una función.
+- Los colores y tipografías salen de `src/constants/theme.js` (`COLORS`, `FONT`); no usar valores sueltos.
 - Los datos de configuración de la app van centralizados en `src/lib/constants.js`.
 - El ancho de pantalla se maneja con `useIsWide` de `src/lib/layout.js` para adaptar móvil/tablet.
 - Los diálogos usan `DialogProvider`; no abrir alertas nativas sueltas.

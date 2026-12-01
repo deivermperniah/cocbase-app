@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import Animated from 'react-native-reanimated';
 import usePulseStyle from './usePulseStyle';
-import { COLORS, FONT, FONT_SIZE, RADIUS } from '../lib/theme';
+import { COLORS, FONT, FONT_SIZE, RADIUS } from '@/constants/theme';
 
 function BadgeSkeleton() {
     const pulseStyle = usePulseStyle();

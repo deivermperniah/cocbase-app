@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { BASE_COLUMNS, supabase } from '../lib/supabase';
-import { showMessage } from '../lib/dialogs';
-import { useAuth } from './AuthContext';
+import { BASE_COLUMNS, supabase } from '@/lib/supabase';
+import { showMessage } from '@/lib/dialogs';
+import { useAuth } from '@/features/auth/AuthContext';
 
 const FavoritesContext = createContext(null);
 

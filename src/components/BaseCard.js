@@ -2,8 +2,8 @@ import React, { memo } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, Linking } from 'react-native';
 import { Image } from 'expo-image';
-import { isNewBase } from '../lib/format';
-import { COLORS, FONT, FONT_SIZE, RADIUS } from '../lib/theme';
+import { isNewBase } from '@/lib/format';
+import { COLORS, FONT, FONT_SIZE, RADIUS } from '@/constants/theme';
 
 function IconButton({ icon, label, onPress }) {
     return (

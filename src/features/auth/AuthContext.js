@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import { ADMIN_ROLE, WEB_URL } from '../lib/constants';
+import { supabase } from '@/lib/supabase';
+import { ADMIN_ROLE, WEB_URL } from '@/lib/constants';
 
 const AuthContext = createContext(null);
 

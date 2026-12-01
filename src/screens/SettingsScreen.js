@@ -3,13 +3,13 @@ import { View, Text, StyleSheet, ScrollView, Linking } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import Constants from 'expo-constants';
-import { useAuth } from '../context/AuthContext';
-import { confirmAction } from '../lib/dialogs';
-import { WEB_URL } from '../lib/constants';
-import ScreenHeader from '../components/ScreenHeader';
-import { ListRow, ListSection, listStyles } from '../components/ListSection';
-import { COLORS, FONT, FONT_SIZE, RADIUS } from '../lib/theme';
-import { COLUMN_MIN_WIDTH, useGrid } from '../lib/layout';
+import { useAuth } from '@/features/auth/AuthContext';
+import { confirmAction } from '@/lib/dialogs';
+import { WEB_URL } from '@/lib/constants';
+import ScreenHeader from '@/components/ScreenHeader';
+import { ListRow, ListSection, listStyles } from '@/components/ListSection';
+import { COLORS, FONT, FONT_SIZE, RADIUS } from '@/constants/theme';
+import { COLUMN_MIN_WIDTH, useGrid } from '@/lib/layout';
 
 function ProfileHeader({ name, email, isAdmin, isLast }) {
     return (

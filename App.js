@@ -10,21 +10,21 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { AuthProvider, useAuth } from './src/context/AuthContext';
-import { FavoritesProvider } from './src/context/FavoritesContext';
-import DialogProvider from './src/components/DialogProvider';
-import BasesScreen from './src/screens/BasesScreen';
-import BaseListScreen from './src/screens/BaseListScreen';
-import FavoritesScreen from './src/screens/FavoritesScreen';
-import ContributeScreen from './src/screens/ContributeScreen';
-import SettingsScreen from './src/screens/SettingsScreen';
-import AuthScreen from './src/screens/AuthScreen';
-import PanelScreen from './src/screens/PanelScreen';
-import NewBaseScreen from './src/screens/NewBaseScreen';
-import ReviewScreen from './src/screens/ReviewScreen';
-import ImagesScreen from './src/screens/ImagesScreen';
-import { COLORS, FONT } from './src/lib/theme';
-import { useIsWide } from './src/lib/layout';
+import { AuthProvider, useAuth } from '@/features/auth/AuthContext';
+import { FavoritesProvider } from '@/features/favorites/FavoritesContext';
+import DialogProvider from '@/components/DialogProvider';
+import BasesScreen from '@/screens/BasesScreen';
+import BaseListScreen from '@/screens/BaseListScreen';
+import FavoritesScreen from '@/screens/FavoritesScreen';
+import ContributeScreen from '@/screens/ContributeScreen';
+import SettingsScreen from '@/screens/SettingsScreen';
+import AuthScreen from '@/screens/AuthScreen';
+import PanelScreen from '@/screens/PanelScreen';
+import NewBaseScreen from '@/screens/NewBaseScreen';
+import ReviewScreen from '@/screens/ReviewScreen';
+import ImagesScreen from '@/screens/ImagesScreen';
+import { COLORS, FONT } from '@/constants/theme';
+import { useIsWide } from '@/lib/layout';
 
 SplashScreen.preventAutoHideAsync();
 

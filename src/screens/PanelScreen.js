@@ -5,14 +5,14 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
-import { BASE_TYPES, getBaseTypeIcon } from '../lib/constants';
-import { fetchDashboardStats } from '../lib/admin';
-import ScreenHeader from '../components/ScreenHeader';
-import { ListRow, ListSection } from '../components/ListSection';
-import usePulseStyle from '../components/usePulseStyle';
-import StateMessage from '../components/StateMessage';
-import { COLORS, FONT, REFRESH_CONTROL_THEME, FONT_SIZE, RADIUS } from '../lib/theme';
-import { COLUMN_MIN_WIDTH, useGrid } from '../lib/layout';
+import { BASE_TYPES, getBaseTypeIcon } from '@/lib/constants';
+import { fetchDashboardStats } from '@/lib/admin';
+import ScreenHeader from '@/components/ScreenHeader';
+import { ListRow, ListSection } from '@/components/ListSection';
+import usePulseStyle from '@/components/usePulseStyle';
+import StateMessage from '@/components/ui/StateMessage';
+import { COLORS, FONT, REFRESH_CONTROL_THEME, FONT_SIZE, RADIUS } from '@/constants/theme';
+import { COLUMN_MIN_WIDTH, useGrid } from '@/lib/layout';
 
 function StatCard({ type, count }) {
     return (

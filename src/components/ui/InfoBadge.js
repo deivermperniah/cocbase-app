@@ -1,7 +1,7 @@
 import React from 'react';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Text, StyleSheet } from 'react-native';
-import { COLORS, FONT, FONT_SIZE, RADIUS } from '../lib/theme';
+import { COLORS, FONT, FONT_SIZE, RADIUS } from '@/constants/theme';
 
 export default function InfoBadge({ icon, label }) {
     return (

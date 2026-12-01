@@ -1,8 +1,8 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import Animated from 'react-native-reanimated';
-import { COLORS, RADIUS } from '../lib/theme';
-import { CARD_MIN_WIDTH, useGrid } from '../lib/layout';
+import { COLORS, RADIUS } from '@/constants/theme';
+import { CARD_MIN_WIDTH, useGrid } from '@/lib/layout';
 import usePulseStyle from './usePulseStyle';
 
 const SKELETON_ROWS = [0, 1];

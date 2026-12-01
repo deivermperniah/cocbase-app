@@ -3,13 +3,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList, ActivityIndicator, RefreshControl } from 'react-native';
 import { Image } from 'expo-image';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { confirmAndDeleteImage, fetchImagesPage, fetchUsedImageUrls } from '../lib/admin';
-import DetailHeader from '../components/DetailHeader';
-import ImageZoomModal from '../components/ImageZoomModal';
-import StateMessage from '../components/StateMessage';
-import BaseListSkeleton from '../components/BaseListSkeleton';
-import { COLORS, FONT, REFRESH_CONTROL_THEME, FONT_SIZE, RADIUS } from '../lib/theme';
-import { CARD_MIN_WIDTH, useGrid } from '../lib/layout';
+import { confirmAndDeleteImage, fetchImagesPage, fetchUsedImageUrls } from '@/lib/admin';
+import DetailHeader from '@/components/DetailHeader';
+import ImageZoomModal from '@/components/ui/ImageZoomModal';
+import StateMessage from '@/components/ui/StateMessage';
+import BaseListSkeleton from '@/components/BaseListSkeleton';
+import { COLORS, FONT, REFRESH_CONTROL_THEME, FONT_SIZE, RADIUS } from '@/constants/theme';
+import { CARD_MIN_WIDTH, useGrid } from '@/lib/layout';
 
 function formatMegabytes(bytes) {
     return (bytes / (1024 * 1024)).toFixed(2);

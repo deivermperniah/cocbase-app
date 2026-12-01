@@ -1,7 +1,7 @@
 import React from 'react';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { COLORS, FONT, FONT_SIZE, BUTTON } from '../lib/theme';
+import { COLORS, FONT, FONT_SIZE, BUTTON } from '@/constants/theme';
 
 const ICON_SETS = {
     ionicons: Ionicons,

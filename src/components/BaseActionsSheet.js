@@ -2,11 +2,11 @@ import React, { useRef } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, Pressable, Modal, Share, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { showMessage } from '../lib/dialogs';
-import { getBaseTypeIcon } from '../lib/constants';
-import InfoBadge from './InfoBadge';
-import { COLORS, FONT, FONT_SIZE, RADIUS, BUTTON } from '../lib/theme';
-import { useIsWide } from '../lib/layout';
+import { showMessage } from '@/lib/dialogs';
+import { getBaseTypeIcon } from '@/lib/constants';
+import InfoBadge from '@/components/ui/InfoBadge';
+import { COLORS, FONT, FONT_SIZE, RADIUS, BUTTON } from '@/constants/theme';
+import { useIsWide } from '@/lib/layout';
 
 const DEFAULT_DESIGNER = 'Deiver Pernia';
 

@@ -1,11 +1,11 @@
 import React from 'react';
 import { StyleSheet, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useAuth } from '../context/AuthContext';
-import { showMessage } from '../lib/dialogs';
-import DetailHeader from '../components/DetailHeader';
-import BaseForm from '../components/BaseForm';
-import { COLORS } from '../lib/theme';
+import { useAuth } from '@/features/auth/AuthContext';
+import { showMessage } from '@/lib/dialogs';
+import DetailHeader from '@/components/DetailHeader';
+import BaseForm from '@/components/BaseForm';
+import { COLORS } from '@/constants/theme';
 
 export default function NewBaseScreen({ navigation }) {
     const { user } = useAuth();

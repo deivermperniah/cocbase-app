@@ -1,18 +1,18 @@
 import React, { useCallback, useState } from 'react';
 import { View, StyleSheet, FlatList, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useAuth } from '../context/AuthContext';
-import { useFavorites } from '../context/FavoritesContext';
-import { confirmAndDeleteBase } from '../lib/admin';
-import ScreenHeader from '../components/ScreenHeader';
-import SignInPrompt from '../components/SignInPrompt';
-import BaseCard from '../components/BaseCard';
-import BaseActionsSheet from '../components/BaseActionsSheet';
-import ImageZoomModal from '../components/ImageZoomModal';
-import StateMessage from '../components/StateMessage';
-import BaseListSkeleton from '../components/BaseListSkeleton';
-import { COLORS, REFRESH_CONTROL_THEME } from '../lib/theme';
-import { CARD_MIN_WIDTH, useGrid } from '../lib/layout';
+import { useAuth } from '@/features/auth/AuthContext';
+import { useFavorites } from '@/features/favorites/FavoritesContext';
+import { confirmAndDeleteBase } from '@/lib/admin';
+import ScreenHeader from '@/components/ScreenHeader';
+import SignInPrompt from '@/components/SignInPrompt';
+import BaseCard from '@/components/BaseCard';
+import BaseActionsSheet from '@/components/BaseActionsSheet';
+import ImageZoomModal from '@/components/ui/ImageZoomModal';
+import StateMessage from '@/components/ui/StateMessage';
+import BaseListSkeleton from '@/components/BaseListSkeleton';
+import { COLORS, REFRESH_CONTROL_THEME } from '@/constants/theme';
+import { CARD_MIN_WIDTH, useGrid } from '@/lib/layout';
 
 export default function FavoritesScreen() {
     const { user, isAdmin } = useAuth();

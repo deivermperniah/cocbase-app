@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { View, Text, StyleSheet, TouchableOpacity, Modal, Pressable } from 'react-native';
-import { registerDialogPresenter } from '../lib/dialogs';
-import { COLORS, FONT, FONT_SIZE, RADIUS, BUTTON } from '../lib/theme';
+import { registerDialogPresenter } from '@/lib/dialogs';
+import { COLORS, FONT, FONT_SIZE, RADIUS, BUTTON } from '@/constants/theme';
 
 export default function DialogProvider({ children }) {
     const [dialog, setDialog] = useState(null);
