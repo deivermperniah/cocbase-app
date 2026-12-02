@@ -7,9 +7,9 @@ App móvil para compartir y descubrir bases de Clash of Clans: sube fotos, guard
 ## Qué se puede hacer
 
 - **Explorar el catálogo** de bases con su imagen, tipo y descripción.
-- **Guardar favoritos** en el dispositivo, también sin sesión.
+- **Guardar favoritos** en tu cuenta (requiere iniciar sesión).
 - **Aportar bases** subiendo una foto para que el equipo las revise.
-- **Administrar** aportes, imágenes y usuarios desde el panel (rol admin).
+- **Administrar** desde el panel (rol admin): crear bases, revisar aportes y gestionar imágenes.
 
 ## Stack
 
@@ -24,8 +24,10 @@ App.js                  # Navegadores y providers
 src/
 ├── screens/            # Pantallas (Bases, Favoritos, Contribuir, Panel, Ajustes…)
 ├── components/         # Componentes reutilizables
-├── context/            # AuthContext y FavoritesContext
-└── lib/                # Supabase, tema, constantes y utilidades
+│   └── ui/             # Primitivos (StateMessage, InfoBadge, ImageZoomModal)
+├── features/           # auth/AuthContext y favorites/FavoritesContext
+├── constants/          # Tema (colores, tipografía, medidas)
+└── lib/                # Supabase, constantes y utilidades
 assets/                 # Fuentes, iconos e imágenes
 ```
 
