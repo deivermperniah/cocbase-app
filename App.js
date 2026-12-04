@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -92,7 +92,13 @@ function MainTabs() {
 }
 
 function RootNavigator() {
-  const { isAdmin } = useAuth();
+  const { isAdmin, isReady } = useAuth();
+
+  useEffect(() => {
+    if (isReady) SplashScreen.hideAsync();
+  }, [isReady]);
+
+  if (!isReady) return null;
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, contentStyle: { backgroundColor: COLORS.background } }}>
@@ -117,12 +123,6 @@ export default function App() {
     ...MaterialCommunityIcons.font,
   });
 
-  const onLayoutRootView = useCallback(async () => {
-    if (fontsLoaded) {
-      await SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded]);
-
   if (!fontsLoaded) {
     return null;
   }
@@ -133,7 +133,7 @@ export default function App() {
         <DialogProvider>
           <AuthProvider>
             <FavoritesProvider>
-              <View style={{ flex: 1, backgroundColor: COLORS.background }} onLayout={onLayoutRootView}>
+              <View style={{ flex: 1, backgroundColor: COLORS.background }}>
                 <NavigationContainer>
                   <StatusBar style="light" />
                   <RootNavigator />

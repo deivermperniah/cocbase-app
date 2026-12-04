@@ -7,9 +7,13 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
     const [session, setSession] = useState(null);
     const [profile, setProfile] = useState(null);
+    const [isReady, setIsReady] = useState(false);
 
     useEffect(() => {
-        supabase.auth.getSession().then(({ data }) => setSession(data.session));
+        supabase.auth.getSession().then(({ data }) => {
+            setSession(data.session);
+            if (!data.session) setIsReady(true);
+        });
 
         const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
             setSession(nextSession);
@@ -32,6 +36,7 @@ export function AuthProvider({ children }) {
             .maybeSingle()
             .then(({ data }) => {
                 if (active) setProfile(data);
+                setIsReady(true);
             });
 
         return () => {
@@ -44,6 +49,7 @@ export function AuthProvider({ children }) {
         user: session?.user ?? null,
         profile,
         isAdmin: profile?.role === ADMIN_ROLE,
+        isReady,
         signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
         signUp: (fullName, email, password) => supabase.auth.signUp({
             email,
@@ -54,7 +60,7 @@ export function AuthProvider({ children }) {
             },
         }),
         signOut: () => supabase.auth.signOut({ scope: 'local' }),
-    }), [session, profile]);
+    }), [session, profile, isReady]);
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
