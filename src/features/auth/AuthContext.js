@@ -8,6 +8,7 @@ export function AuthProvider({ children }) {
     const [session, setSession] = useState(null);
     const [profile, setProfile] = useState(null);
     const [isReady, setIsReady] = useState(false);
+    const [loadedUserId, setLoadedUserId] = useState(null);
 
     useEffect(() => {
         supabase.auth.getSession().then(({ data }) => {
@@ -35,7 +36,10 @@ export function AuthProvider({ children }) {
             .eq('id', userId)
             .maybeSingle()
             .then(({ data }) => {
-                if (active) setProfile(data);
+                if (active) {
+                    setProfile(data);
+                    setLoadedUserId(userId);
+                }
                 setIsReady(true);
             });
 
@@ -50,6 +54,7 @@ export function AuthProvider({ children }) {
         profile,
         isAdmin: profile?.role === ADMIN_ROLE,
         isReady,
+        isProfileLoading: !!userId && loadedUserId !== userId,
         signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
         signUp: (fullName, email, password) => supabase.auth.signUp({
             email,
@@ -60,7 +65,7 @@ export function AuthProvider({ children }) {
             },
         }),
         signOut: () => supabase.auth.signOut({ scope: 'local' }),
-    }), [session, profile, isReady]);
+    }), [session, profile, isReady, userId, loadedUserId]);
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

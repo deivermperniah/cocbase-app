@@ -108,7 +108,7 @@ function Field({ label, style, ...inputProps }) {
 }
 
 export default function AuthScreen({ navigation }) {
-    const { signIn, signUp } = useAuth();
+    const { signIn, signUp, user, isProfileLoading } = useAuth();
     const [mode, setMode] = useState('signIn');
     const [fullName, setFullName] = useState('');
     const [email, setEmail] = useState('');
@@ -117,6 +117,11 @@ export default function AuthScreen({ navigation }) {
     const [submitting, setSubmitting] = useState(false);
     const [errorText, setErrorText] = useState(null);
     const [successText, setSuccessText] = useState(null);
+    const [signedIn, setSignedIn] = useState(false);
+
+    useEffect(() => {
+        if (signedIn && user && !isProfileLoading) navigation.goBack();
+    }, [signedIn, user, isProfileLoading, navigation]);
 
     const isSignUp = mode === 'signUp';
     const copy = MODES[mode];
@@ -144,21 +149,22 @@ export default function AuthScreen({ navigation }) {
         const { error } = isSignUp
             ? await signUp(fullName.trim(), email.trim(), password)
             : await signIn(email.trim(), password);
-        setSubmitting(false);
 
         if (error) {
+            setSubmitting(false);
             setErrorText(getAuthErrorMessage(error));
             return;
         }
 
         if (isSignUp) {
+            setSubmitting(false);
             setMode('signIn');
             setPassword('');
             setSuccessText('Te enviamos un correo. Confírmalo para poder entrar.');
             return;
         }
 
-        navigation.goBack();
+        setSignedIn(true);
     };
 
     return (
