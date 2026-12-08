@@ -92,13 +92,7 @@ function MainTabs() {
 }
 
 function RootNavigator() {
-  const { isAdmin, isReady } = useAuth();
-
-  useEffect(() => {
-    if (isReady) SplashScreen.hideAsync();
-  }, [isReady]);
-
-  if (!isReady) return null;
+  const { isAdmin } = useAuth();
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false, contentStyle: { backgroundColor: COLORS.background } }}>
@@ -113,6 +107,23 @@ function RootNavigator() {
         </Stack.Group>
       )}
     </Stack.Navigator>
+  );
+}
+
+function AppNavigation() {
+  const { isReady } = useAuth();
+
+  useEffect(() => {
+    if (isReady) SplashScreen.hideAsync();
+  }, [isReady]);
+
+  if (!isReady) return null;
+
+  return (
+    <NavigationContainer>
+      <StatusBar style="light" />
+      <RootNavigator />
+    </NavigationContainer>
   );
 }
 
@@ -134,10 +145,7 @@ export default function App() {
           <AuthProvider>
             <FavoritesProvider>
               <View style={{ flex: 1, backgroundColor: COLORS.background }}>
-                <NavigationContainer>
-                  <StatusBar style="light" />
-                  <RootNavigator />
-                </NavigationContainer>
+                <AppNavigation />
               </View>
             </FavoritesProvider>
           </AuthProvider>
