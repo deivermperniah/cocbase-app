@@ -127,7 +127,7 @@ export default function ImagesScreen() {
 
     const renderContent = () => {
         if (loading) {
-            return <BaseListSkeleton imageHeight={180} label="Cargando imágenes" />;
+            return <BaseListSkeleton imageHeight={180} label="Cargando imágenes" showStats />;
         }
 
         if (error && images.length === 0) {

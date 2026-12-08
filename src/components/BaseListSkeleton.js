@@ -20,12 +20,18 @@ function CardSkeleton({ imageHeight, width }) {
     );
 }
 
-export default function BaseListSkeleton({ imageHeight = 200, label = 'Cargando' }) {
+export default function BaseListSkeleton({ imageHeight = 200, label = 'Cargando', showStats = false }) {
     const pulseStyle = usePulseStyle();
     const { columns, itemWidth, onLayout } = useGrid(CARD_MIN_WIDTH);
 
     return (
         <Animated.View style={[styles.list, pulseStyle]} accessibilityLabel={label} onLayout={onLayout}>
+            {showStats && (
+                <View style={styles.stats}>
+                    <View style={[styles.stat, styles.statWide]} />
+                    <View style={styles.stat} />
+                </View>
+            )}
             {columns > 1 ? SKELETON_ROWS.map(row => (
                 <View key={row} style={styles.gridRow}>
                     {Array.from({ length: columns }, (_, index) => (
@@ -44,6 +50,19 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 15,
         gap: 15,
+    },
+    stats: {
+        flexDirection: 'row',
+        gap: 20,
+    },
+    stat: {
+        width: 70,
+        height: 16,
+        borderRadius: RADIUS.sm,
+        backgroundColor: COLORS.surfaceAlt,
+    },
+    statWide: {
+        width: 95,
     },
     gridRow: {
         flexDirection: 'row',
