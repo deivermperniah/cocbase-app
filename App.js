@@ -98,7 +98,7 @@ function RootNavigator() {
     <Stack.Navigator screenOptions={{ headerShown: false, contentStyle: { backgroundColor: COLORS.background } }}>
       <Stack.Screen name="Tabs" component={MainTabs} />
       <Stack.Screen name="BaseList" component={BaseListScreen} options={{ animation: 'none' }} />
-      <Stack.Screen name="Auth" component={AuthScreen} options={{ presentation: 'modal' }} />
+      <Stack.Screen name="Auth" component={AuthScreen} options={{ animation: 'none' }} />
       {isAdmin && (
         <Stack.Group screenOptions={{ animation: 'none' }}>
           <Stack.Screen name="NewBase" component={NewBaseScreen} />
