@@ -54,14 +54,6 @@ No agregar tests, linters, TypeScript ni notificaciones push salvo que se pida e
 - No escribir datos de prueba en Supabase.
 - No ejecutar builds de EAS salvo que se pida.
 
-## Git y commits
-
-- Commits pequeños, uno por cambio, solo cuando el usuario lo pida.
-- Nunca hacer push, crear ramas ni reescribir el historial sin que se pida.
-- Formato: `<tipo>: <descripción breve en inglés, minúsculas, imperativo>`.
-- Tipos permitidos: feat, fix, style, refactor, chore, docs.
-- Máximo ~60 caracteres, sin punto final.
-
 ## Development
 
 Iniciar el servidor de desarrollo de Expo:
