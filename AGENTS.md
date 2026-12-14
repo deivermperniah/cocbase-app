@@ -53,6 +53,8 @@ No agregar tests, linters, TypeScript ni notificaciones push salvo que se pida e
 - Comprobar el cambio en el dispositivo/emulador o en la app web de Expo.
 - No escribir datos de prueba en Supabase.
 - No ejecutar builds de EAS salvo que se pida.
+- Después de cada cambio, revisar el `README.md` y actualizarlo si ya no coincide con el código (funciones, estructura, comandos o variables de entorno).
+- Si se ejecuta un build para probar (o `npx expo export`), borrar después la carpeta generada (`dist/`).
 
 ## Development
 
