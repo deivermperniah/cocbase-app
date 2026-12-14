@@ -6,7 +6,7 @@ App móvil para compartir y descubrir bases de Clash of Clans: sube fotos, guard
 
 ## Qué se puede hacer
 
-- **Explorar el catálogo** de bases con su imagen, tipo y descripción.
+- **Explorar el catálogo** de bases por nivel de ayuntamiento y tipo, con su imagen, diseñador y fecha.
 - **Guardar favoritos** en tu cuenta (requiere iniciar sesión).
 - **Aportar bases** subiendo una foto para que el equipo las revise.
 - **Administrar** desde el panel (rol admin): crear bases, revisar aportes y gestionar imágenes.
